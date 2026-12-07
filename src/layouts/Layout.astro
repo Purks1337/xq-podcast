@@ -5,14 +5,21 @@ import { getAssetUrl } from '../utils/paths';
 interface Props {
   title?: string;
   description?: string;
+  canonicalUrl?: string;
 }
 
 const {
-  title = "ХВАЛИТЕ QUALITY — Студия подкастов в Екатеринбурге",
-  description = "Профессиональная студия подкастов в Екатеринбурге: 3 камеры 4K, студийный свет, звукорежиссёр, 2 уникальные локации (трансформер и лаундж с ретро-ТВ). Готовый выпуск за 2 рабочих дня."
+  title = "Студия подкастов в Екатеринбурге — снять и записать видеоподкаст под ключ | ХВАЛИТЕ QUALITY",
+  description = "Профессиональная студия подкастов в Екатеринбурге: 3 камеры 4K, студийный свет, звукорежиссёр, 2 уникальные локации (трансформер и лаундж с ретро-ТВ). Готовый выпуск за 2 рабочих дня.",
+  canonicalUrl
 } = Astro.props;
 
-const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), Astro.site ?? 'https://Purks1337.github.io').href;
+const siteUrl = Astro.site ?? 'https://hvalite-quality.ru';
+const normalizedPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const resolvedCanonical = canonicalUrl || new URL(normalizedPath, siteUrl).href;
+const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), siteUrl).href;
 ---
 
 <!doctype html>
@@ -20,9 +27,19 @@ const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), Astro
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={getAssetUrl('/assets/logo/star-monogram.svg')} />
-    <link rel="apple-touch-icon" href={getAssetUrl('/assets/logo/star-monogram.svg')} />
+    <meta name="theme-color" content="#D4A54C" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={resolvedCanonical} />
+
+    <!-- Favicons -->
+    <link rel="icon" href={getAssetUrl('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href={getAssetUrl('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={getAssetUrl('/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="48x48" href={getAssetUrl('/favicon-48x48.png')} />
+    <link rel="icon" type="image/png" sizes="120x120" href={getAssetUrl('/favicon-120x120.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={getAssetUrl('/favicon-192x192.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={getAssetUrl('/apple-touch-icon.png')} />
+    <link rel="manifest" href={getAssetUrl('/site.webmanifest')} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -40,7 +57,10 @@ const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), Astro
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ХВАЛИТЕ QUALITY" />
+    <meta property="og:url" content={resolvedCanonical} />
     <meta property="og:image" content={ogImage} />
+    <slot name="head" />
 
     <!-- Yandex.Metrika counter -->
     <script is:inline type="text/javascript">

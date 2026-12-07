@@ -13,6 +13,7 @@ const site = process.env.ASTRO_SITE || 'https://hvalite-quality.ru';
 export default defineConfig({
   site,
   base,
+  trailingSlash: 'always',
   adapter: node({
     mode: 'standalone',
   }),

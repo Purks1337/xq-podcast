@@ -1,0 +1,177 @@
+---
+// Faq.astro — Частые вопросы о съёмке подкастов в Екатеринбурге
+export const podcastFaqItems = [
+  {
+    q: 'Сколько стоит снять подкаст в Екатеринбурге?',
+    a: 'Разовый тариф «Старт» (2 часа записи, 2 камеры 4K, оператор, звукорежиссёр и монтаж выпуска до 60 минут) стоит 20 900 ₽. Популярный пакет «Под ключ» с 3 камерами 4K, 5 Reels/Shorts, обложкой и тизером — 35 900 ₽. При регулярной записи по абонементу стоимость выпуска начинается от 19 500 ₽.'
+  },
+  {
+    q: 'Что входит в аренду студии подкастов и съёмку под ключ?',
+    a: 'В стоимость уже включены работа оператора и звукорежиссёра, 2 или 3 камеры 4K, профессиональные микрофоны, выставленный студийный свет и одна из двух локаций на выбор: «Трансформер» (20+ вариантов фонов и гринскрин) или «Лаундж» с 5 ретро-телевизорами. Вам не нужно разбираться в технике — вы приходите и говорите, остальное делаем мы.'
+  },
+  {
+    q: 'Через сколько дней готов смонтированный выпуск и Reels?',
+    a: 'Готовый смонтированный выпуск подкаста отдаём за 2 рабочих дня после съёмки. Вы получаете файлы, полностью готовые к публикации на YouTube, VK Видео, Rutube и аудиоплатформах.'
+  },
+  {
+    q: 'Можно ли записать в студии интервью, онлайн-курс, вебинар или Reels?',
+    a: 'Да, студия подходит для видеоподкастов, экспертных интервью, записи онлайн-курсов, лекций, шоу для YouTube/VK и пакетной съёмки вертикальных Reels и Shorts. Для выездных съёмок рекламы, имиджевых фильмов и крупных онлайн-трансляций работает наш видеопродакшн Хвалите Media.'
+  },
+  {
+    q: 'Где находится студия в Екб и нужно ли брать с собой оборудование?',
+    a: 'Студия подкастов ХВАЛИТЕ QUALITY находится в Екатеринбурге по адресу ул. Ботаническая, 19 (вход с улицы Ботаническая, во дворе). Брать свою технику не нужно — всё световое, звуковое и видеооборудование настроено заранее.'
+  }
+];
+---
+
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">
+        <span>04.5 · ВОПРОСЫ И ОТВЕТЫ</span>
+        <span class="tag-star">★</span>
+      </div>
+      <h2 class="section-title">Частые вопросы о съёмке подкастов</h2>
+      <p class="section-subtitle">
+        Всё, что важно знать перед тем, как снять подкаст в нашей студии в Екатеринбурге
+      </p>
+    </div>
+
+    <div class="faq-list">
+      {podcastFaqItems.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary class="faq-summary">
+            <span class="faq-num">0{idx + 1}</span>
+            <span class="faq-q">{item.q}</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: 70px 0;
+    border-top: 2px solid var(--color-dark);
+    background: var(--color-bg);
+  }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-stone);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tag-star { color: var(--color-gold-bright); }
+  .section-title {
+    font-family: var(--font-accent);
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--color-dark);
+    line-height: 1.15;
+  }
+  @media (min-width: 768px) {
+    .section-title { font-size: 42px; }
+  }
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--color-stone);
+    max-width: 600px;
+  }
+  .faq-list {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .faq-item {
+    background: #FFFFFF;
+    border: var(--border-dark);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-brutal);
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .faq-item[open] {
+    background: #FAF9F5;
+  }
+  .faq-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 8px;
+    background: var(--color-gold-bright);
+    color: var(--color-dark);
+    border: 1.5px solid var(--color-dark);
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .faq-q {
+    font-family: var(--font-accent);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--color-dark);
+    line-height: 1.3;
+    flex: 1 1 auto;
+  }
+  .faq-toggle {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-dark);
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] .faq-toggle {
+    transform: rotate(45deg);
+  }
+  .faq-body {
+    padding: 0 22px 22px 66px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2D2D2D;
+  }
+  .faq-body p {
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .section-title { font-size: 24px; }
+    .faq-summary { padding: 16px; gap: 10px; }
+    .faq-q { font-size: 14px; }
+    .faq-body { padding: 0 16px 16px 16px; font-size: 14px; }
+  }
+</style>
