@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import { getAssetUrl } from '../utils/paths';
 
@@ -20,7 +21,6 @@ const normalizedPath = Astro.url.pathname.endsWith('/')
   : `${Astro.url.pathname}/`;
 const resolvedCanonical = canonicalUrl || new URL(normalizedPath, siteUrl).href;
 const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), siteUrl).href;
-const googleFontsUrl = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Unbounded:wght@700;800;900&display=swap';
 ---
 
 <!doctype html>
@@ -45,10 +45,10 @@ const googleFontsUrl = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Google Fonts: Unbounded, Golos Text, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={googleFontsUrl} />
+    <!-- Self-hosted WOFF2 Font Preloads (Cyrillic) -->
+    <link rel="preload" as="font" type="font/woff2" href={getAssetUrl('/fonts/unbounded-15-Yq6W-LOTXCb04q32xlpwv8ZfvRIkSYZH.woff2')} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={getAssetUrl('/fonts/golostext-4-q5uCsoe9Lv5t7Meb31EcExd8hK5SAMqbpw.woff2')} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={getAssetUrl('/fonts/jetbrainsmono-9-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwgknk-6nFg.woff2')} crossorigin />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
