@@ -45,7 +45,15 @@ const rawLocations = [
 
 const locations = rawLocations.map((loc) => ({
   ...loc,
-  photos: loc.photos.map((p) => ({ ...p, src: getAssetUrl(p.src) }))
+  photos: loc.photos.map((p) => {
+    const baseNoExt = p.src.replace(/\.jpg$/i, '');
+    return {
+      ...p,
+      src: getAssetUrl(`${baseNoExt}-lg.webp`),
+      srcMd: getAssetUrl(`${baseNoExt}-md.webp`),
+      thumb: getAssetUrl(`${baseNoExt}-thumb.webp`),
+    };
+  }),
 }));
 ---
 
@@ -111,9 +119,14 @@ const locations = rawLocations.map((loc) => ({
             <div class="carousel-main" title="Нажмите для открытия на весь экран">
               <img
                 src={loc.photos[0].src}
+                srcset={`${loc.photos[0].srcMd} 800w, ${loc.photos[0].src} 1440w`}
+                sizes="(max-width: 640px) 92vw, (max-width: 1240px) 92vw, 1136px"
+                width="1440"
+                height="810"
                 alt={loc.photos[0].title}
                 class="carousel-main__img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
               <div class="carousel-main__gradient"></div>
 
@@ -156,12 +169,21 @@ const locations = rawLocations.map((loc) => ({
               {loc.photos.map((photo, pIdx) => (
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={pIdx === 0 ? "true" : "false"}
                   class={"thumb-item " + (pIdx === 0 ? "is-active" : "")}
                   data-thumb-idx={pIdx}
                   title={photo.title}
                   aria-label={photo.title}
                 >
-                  <img src={photo.src} alt={photo.title} loading="lazy" />
+                  <img
+                    src={photo.thumb}
+                    alt={photo.title}
+                    width="280"
+                    height="158"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
               ))}
             </div>
@@ -207,7 +229,7 @@ const locations = rawLocations.map((loc) => ({
   carousels.forEach((carouselEl) => {
     const rawData = carouselEl.getAttribute("data-photos");
     if (!rawData) return;
-    const photos: { src: string; title: string }[] = JSON.parse(rawData);
+    const photos: { src: string; srcMd: string; thumb: string; title: string }[] = JSON.parse(rawData);
     let activeIdx = 0;
 
     const mainWrap = carouselEl.querySelector<HTMLElement>(".carousel-main");
@@ -228,6 +250,7 @@ const locations = rawLocations.map((loc) => ({
       const p = photos[activeIdx];
       if (mainImg && p) {
         mainImg.style.opacity = "0.4";
+        mainImg.srcset = `${p.srcMd} 800w, ${p.src} 1440w`;
         mainImg.src = p.src;
         mainImg.alt = p.title;
         mainImg.onload = () => {
@@ -238,6 +261,7 @@ const locations = rawLocations.map((loc) => ({
       if (counterCurr) counterCurr.textContent = String(activeIdx + 1).padStart(2, "0");
 
       thumbs.forEach((th, i) => {
+        th.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
         if (i === activeIdx) {
           th.classList.add("is-active");
           th.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });

@@ -18,12 +18,12 @@ import { getAssetUrl } from '../utils/paths';
     <form class="booking-form" id="bookingForm" data-endpoint={getAssetUrl('/api/lead')}>
       <div class="form-group">
         <label for="bookName" class="form-label">Ваше имя</label>
-        <input type="text" id="bookName" name="name" class="form-input" placeholder="Как вас зовут?" required />
+        <input type="text" id="bookName" name="name" class="form-input" placeholder="Как вас зовут?" autocomplete="name" required />
       </div>
 
       <div class="form-group">
         <label for="bookPhone" class="form-label">Телефон или Telegram</label>
-        <input type="text" id="bookPhone" name="contact" class="form-input" placeholder="+7 999 000-00-00 или @username" required />
+        <input type="text" id="bookPhone" name="contact" class="form-input" placeholder="+7 999 000-00-00 или @username" autocomplete="tel" required />
       </div>
 
       <div class="form-group">

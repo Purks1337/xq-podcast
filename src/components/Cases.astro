@@ -44,10 +44,14 @@ const rawCases = [
   }
 ];
 
-const cases = rawCases.map((c) => ({
-  ...c,
-  img: getAssetUrl(c.img)
-}));
+const cases = rawCases.map((c) => {
+  const baseNoExt = c.img.replace(/\.png$/i, '');
+  return {
+    ...c,
+    img: getAssetUrl(`${baseNoExt}-800.webp`),
+    img640: getAssetUrl(`${baseNoExt}-640.webp`),
+  };
+});
 ---
 
 <section class="cases-section" id="cases">
@@ -73,12 +77,20 @@ const cases = rawCases.map((c) => ({
           data-platform={item.platform}
           data-embed={item.embedUrl}
           data-url={item.videoUrl}
-          tabindex="0"
-          role="button"
-          aria-label={`Смотреть ${item.title}`}
         >
+          <button type="button" class="case-card-trigger" aria-label={`Смотреть ${item.title}`}></button>
           <div class="case-media">
-            <img src={item.img} alt={item.title} class="case-img" loading="lazy" />
+            <img
+              src={item.img}
+              srcset={`${item.img640} 640w, ${item.img} 800w`}
+              sizes="(max-width: 679px) 92vw, (max-width: 959px) 45vw, 365px"
+              width="800"
+              height="500"
+              alt={item.title}
+              class="case-img"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="case-play-badge">
               <span class="play-icon">▶</span>
             </div>
@@ -133,8 +145,6 @@ const cases = rawCases.map((c) => ({
           src=""
           title="Плеер кейса"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer"
-          frameborder="0"
-          allowfullscreen
           class="case-video-iframe"
         ></iframe>
       </div>
@@ -213,6 +223,7 @@ const cases = rawCases.map((c) => ({
     .section-title { font-size: 26px; }
   }
   .case-card {
+    position: relative;
     background: #FFFFFF;
     border: var(--border-dark);
     border-radius: var(--radius-card);
@@ -225,9 +236,25 @@ const cases = rawCases.map((c) => ({
     outline: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .case-card:hover, .case-card:focus-visible {
+  .case-card:hover, .case-card:focus-within {
     transform: translate(-3px, -3px);
     box-shadow: var(--shadow-brutal-hover);
+  }
+  .case-card-trigger {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .case-card-trigger:focus-visible {
+    outline: 3px solid var(--color-gold-bright);
+    outline-offset: -3px;
+    border-radius: var(--radius-card);
   }
   .case-media {
     position: relative;
@@ -284,7 +311,7 @@ const cases = rawCases.map((c) => ({
     text-transform: uppercase;
   }
   .platform-vk {
-    background: #0077FF;
+    background: #0057CC;
     color: #FFFFFF;
   }
   .platform-rutube {
@@ -292,7 +319,7 @@ const cases = rawCases.map((c) => ({
     color: #00E5FF;
   }
   .platform-youtube {
-    background: #FF0000;
+    background: #CC0000;
     color: #FFFFFF;
   }
   .case-body {
@@ -499,12 +526,6 @@ const cases = rawCases.map((c) => ({
     };
 
     card.addEventListener('click', openCard);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openCard();
-      }
-    });
   });
 
   closeBtn?.addEventListener('click', closeVideo);

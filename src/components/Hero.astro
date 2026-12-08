@@ -2,7 +2,8 @@
 // Hero.astro — Хвалите Quality Студия подкастов
 import { getAssetUrl } from '../utils/paths';
 
-const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
+const heroPoster560 = getAssetUrl('/assets/photos/lounge/DSC02584-hero-560.webp');
+const heroPoster760 = getAssetUrl('/assets/photos/lounge/DSC02584-hero-760.webp');
 ---
 
 <section class="hero-section" id="hero">
@@ -96,21 +97,27 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
             <div class="poster-video-wrap">
               <iframe
                 id="hero-kinescope-video"
-                src="https://kinescope.io/embed/pxwo5ksSHJKq9wNUP3vzQn?autoplay=1&muted=1&loop=1&controls=0&playsinline=1"
+                data-src="https://kinescope.io/embed/pxwo5ksSHJKq9wNUP3vzQn?autoplay=1&muted=1&loop=1&controls=0&playsinline=1"
                 title="Студия подкастов Хвалите Quality"
                 allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                allowfullscreen
                 class="poster-video-iframe"
               ></iframe>
             </div>
 
             <!-- Заглушка с фото, помехами и лоадером до старта видео -->
             <div class="poster-placeholder" id="hero-placeholder">
-              <img
-                src={heroPoster}
-                alt="Студия подкастов Хвалите Quality"
-                class="placeholder-photo"
-              />
+              <picture class="placeholder-picture">
+                <source media="(max-width: 640px)" srcset={heroPoster560} type="image/webp" width="560" height="420" />
+                <img
+                  src={heroPoster760}
+                  width="760"
+                  height="570"
+                  fetchpriority="high"
+                  decoding="async"
+                  alt="Студия подкастов Хвалите Quality"
+                  class="placeholder-photo"
+                />
+              </picture>
               <div class="tv-noise-layer"></div>
               <div class="tv-scanlines-layer"></div>
               <div class="tv-scanbeam"></div>
@@ -190,6 +197,7 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
     display: flex;
     flex-direction: column;
     gap: 24px;
+    min-width: 0;
   }
 
 
@@ -404,6 +412,7 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
   /* Правая колонка — Брутальный постер */
   .hero-visual {
     position: relative;
+    min-width: 0;
   }
 
   .hero-card-poster {
@@ -504,13 +513,20 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
     align-items: center;
     justify-content: center;
     background: #111;
-    transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s ease;
+    transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .poster-placeholder.is-hidden {
     opacity: 0;
-    visibility: hidden;
     pointer-events: none;
+  }
+
+  .placeholder-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   .placeholder-photo {
@@ -558,6 +574,7 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
   /* Пробегающая полоса синхронизации/помех */
   .tv-scanbeam {
     position: absolute;
+    top: 0;
     left: 0;
     right: 0;
     height: 25%;
@@ -570,12 +587,13 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
     );
     mix-blend-mode: screen;
     pointer-events: none;
+    will-change: transform;
     animation: scanbeamRoll 4s linear infinite;
   }
 
   @keyframes scanbeamRoll {
-    0% { top: -30%; }
-    100% { top: 130%; }
+    0% { transform: translate3d(0, -120%, 0); }
+    100% { transform: translate3d(0, 520%, 0); }
   }
 
   /* Брутальный лоадер подключения потока */
@@ -592,6 +610,13 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
     border: 2px solid var(--color-dark);
     border-radius: 10px;
     box-shadow: 4px 4px 0px var(--color-dark);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .poster-placeholder.is-connecting .poster-loader {
+    opacity: 1;
   }
 
   .loader-spin-ring {
@@ -782,40 +807,60 @@ const heroPoster = getAssetUrl('/assets/photos/lounge/DSC02584.jpg');
   function initHeroVideoSync() {
     const placeholder = document.getElementById('hero-placeholder');
     const iframe = document.getElementById('hero-kinescope-video') as HTMLIFrameElement | null;
-
     if (!placeholder || !iframe) return;
 
+    const videoSrc = iframe.getAttribute('data-src');
+    if (!videoSrc) return;
+
+    const conn = (navigator as any).connection;
+    if (conn?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    let isStarted = false;
     let isRevealed = false;
+
     const revealVideo = () => {
       if (isRevealed) return;
       isRevealed = true;
+      placeholder.classList.remove('is-connecting');
       placeholder.classList.add('is-hidden');
     };
 
-    // Слушаем событие завершения базовой загрузки iframe
-    iframe.addEventListener('load', () => {
-      // 800мс буфер, чтобы плеер Kinescope успел запустить первый кадр потока
-      setTimeout(revealVideo, 800);
-    });
+    const startVideoLoad = () => {
+      if (isStarted) return;
+      isStarted = true;
+      ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'].forEach((ev) => {
+        window.removeEventListener(ev, startVideoLoad);
+      });
 
-    // Слушаем postMessage-события от плеера Kinescope
-    window.addEventListener('message', (event) => {
-      try {
-        const payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (payload) {
-          const evt = payload.event || payload.type;
-          if (evt === 'playing' || evt === 'timeupdate' || evt === 'ready') {
-            revealVideo();
+      placeholder.classList.add('is-connecting');
+
+      iframe.addEventListener('load', () => {
+        setTimeout(revealVideo, 800);
+      }, { once: true });
+
+      window.addEventListener('message', (event) => {
+        try {
+          const payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+          if (payload) {
+            const evt = payload.event || payload.type;
+            if (evt === 'playing' || evt === 'timeupdate' || evt === 'ready') {
+              revealVideo();
+            }
           }
-        }
-      } catch (_) {}
-    });
+        } catch (_) {}
+      });
 
-    // Страховочный таймаут: при медленном соединении показываем плеер максимум через 3.5 сек
-    setTimeout(revealVideo, 3500);
+      iframe.src = videoSrc;
+      setTimeout(revealVideo, 4000);
+    };
+
+    ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'].forEach((ev) => {
+      window.addEventListener(ev, startVideoLoad, { once: true, passive: true });
+    });
   }
 
-  // Запуск при старте и поддержке навигации
   initHeroVideoSync();
   document.addEventListener('astro:page-load', initHeroVideoSync);
 </script>

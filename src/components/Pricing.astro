@@ -91,10 +91,10 @@ const subs = [
       <!-- Переключатель: Разовые / Абонементы -->
       <div class="pricing-toggle-wrap">
         <div class="pricing-toggle" role="tablist">
-          <button type="button" class="toggle-btn is-active" data-price-tab="single" role="tab">
+          <button type="button" class="toggle-btn is-active" data-price-tab="single" role="tab" aria-selected="true">
             <span>Разовые пакеты</span>
           </button>
-          <button type="button" class="toggle-btn" data-price-tab="sub" role="tab">
+          <button type="button" class="toggle-btn" data-price-tab="sub" role="tab" aria-selected="false">
             <span>Абонементы</span>
             <span class="discount-pill">скидка до 25 600 ₽/мес</span>
           </button>
@@ -439,7 +439,7 @@ const subs = [
   .price-old {
     font-size: 13px;
     text-decoration: line-through;
-    color: #888;
+    color: #595853;
   }
   .price-save {
     font-family: var(--font-mono);
@@ -566,8 +566,12 @@ const subs = [
   pBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const tab = btn.getAttribute('data-price-tab');
-      pBtns.forEach((b) => b.classList.remove('is-active'));
+      pBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
 
       if (tab === 'single') {
         singleGrid?.classList.add('is-active');

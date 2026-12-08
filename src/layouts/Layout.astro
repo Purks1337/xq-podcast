@@ -20,6 +20,7 @@ const normalizedPath = Astro.url.pathname.endsWith('/')
   : `${Astro.url.pathname}/`;
 const resolvedCanonical = canonicalUrl || new URL(normalizedPath, siteUrl).href;
 const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), siteUrl).href;
+const googleFontsUrl = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Unbounded:wght@700;800;900&display=swap';
 ---
 
 <!doctype html>
@@ -47,10 +48,7 @@ const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), siteU
     <!-- Google Fonts: Unbounded, Golos Text, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Unbounded:wght@400;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href={googleFontsUrl} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -63,15 +61,29 @@ const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), siteU
     <slot name="head" />
 
     <!-- Yandex.Metrika counter -->
-    <script is:inline type="text/javascript">
-      (function(m,e,t,r,i,k,a){
+    <script is:inline>
+      (function(m,e,t,r,i){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114300600', 'ym');
-
-      ym(114300600, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+        m[i](114300600, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: e.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+        var loaded = false;
+        function loadYm() {
+          if (loaded) return;
+          loaded = true;
+          ['pointerdown','pointermove','touchstart','scroll','wheel','keydown','click'].forEach(function(ev){
+            m.removeEventListener(ev, loadYm);
+          });
+          for (var j = 0; j < e.scripts.length; j++) { if (e.scripts[j].src === r) return; }
+          var k = e.createElement(t), a = e.getElementsByTagName(t)[0];
+          k.async = true;
+          k.src = r;
+          a.parentNode.insertBefore(k, a);
+        }
+        ['pointerdown','pointermove','touchstart','scroll','wheel','keydown','click'].forEach(function(ev){
+          m.addEventListener(ev, loadYm, { once: true, passive: true });
+        });
+        m.addEventListener('load', function() { setTimeout(loadYm, 7500); }, { once: true });
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114300600', 'ym');
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/114300600" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
@@ -200,8 +212,8 @@ const ogImage = new URL(getAssetUrl('/assets/photos/lounge/DSC02577.jpg'), siteU
   }
 
   .cookie-close-btn {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;

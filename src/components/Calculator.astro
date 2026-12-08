@@ -24,9 +24,9 @@
         <div class="control-block">
           <div class="block-header">
             <span class="block-num">01</span>
-            <label class="block-title">Формат записи</label>
+            <span class="block-title">Формат записи</span>
           </div>
-          <div class="service-cards" role="radiogroup" aria-label="Формат записи">
+          <div class="service-cards" role="group" aria-label="Формат записи">
             <button type="button" class="service-card is-active" data-service="studio">
               <span class="service-icon">🎙️</span>
               <span class="service-name">Видеоподкаст в студии</span>
@@ -59,7 +59,7 @@
         <div class="control-block" id="blockBaseParams">
           <div class="block-header">
             <span class="block-num">02</span>
-            <label class="block-title">Базовые параметры</label>
+            <span class="block-title">Базовые параметры</span>
           </div>
 
           <!-- Секция камер (для видео и стримов) -->
@@ -96,11 +96,11 @@
           <!-- Секция аренды без оператора -->
           <div class="param-row" id="rentalRow" style="display: none;">
             <div class="param-label-group">
-              <span class="param-label">Длительность аренды локации:</span>
+              <label for="rentalSelect" class="param-label">Длительность аренды локации:</label>
               <span class="param-value-badge" id="rentalBadge">2 часа</span>
             </div>
             <div class="custom-select-wrap">
-              <select id="rentalSelect" class="form-select-styled">
+              <select id="rentalSelect" class="form-select-styled" aria-label="Длительность аренды локации">
                 <option value="1 час">1 час — 2 300 ₽</option>
                 <option value="1,5 часа">1,5 часа — 3 450 ₽</option>
                 <option value="2 часа" selected>2 часа — 4 600 ₽</option>
@@ -132,7 +132,7 @@
         <div class="control-block" id="blockEditing">
           <div class="block-header">
             <span class="block-num">03</span>
-            <label class="block-title">Монтаж выпуска</label>
+            <span class="block-title">Монтаж выпуска</span>
             <span class="block-subtag">Постпродакшн</span>
           </div>
 
@@ -186,7 +186,7 @@
         <div class="control-block">
           <div class="block-header">
             <span class="block-num">04</span>
-            <label class="block-title">Дополнительные опции</label>
+            <span class="block-title">Дополнительные опции</span>
           </div>
 
           <div class="addons-grid">
@@ -275,7 +275,7 @@
                 <span class="addon-price">800 ₽ на всю запись</span>
               </div>
               <label class="toggle-switch">
-                <input type="checkbox" id="togglePrompter" />
+                <input type="checkbox" id="togglePrompter" aria-label="Телесуфлёр на запись" />
                 <span class="toggle-slider"></span>
               </label>
             </div>
@@ -287,7 +287,7 @@
                 <span class="addon-price">4 200 ₽ за выпуск</span>
               </div>
               <label class="toggle-switch">
-                <input type="checkbox" id="toggleTranscription" />
+                <input type="checkbox" id="toggleTranscription" aria-label="Расшифровка выпуска (текст)" />
                 <span class="toggle-slider"></span>
               </label>
             </div>
@@ -299,7 +299,7 @@
                 <span class="addon-price">10 000 ₽ на 2 часа</span>
               </div>
               <label class="toggle-switch">
-                <input type="checkbox" id="toggleHost" />
+                <input type="checkbox" id="toggleHost" aria-label="Профессиональный ведущий" />
                 <span class="toggle-slider"></span>
               </label>
             </div>
@@ -307,10 +307,10 @@
             <!-- Публикация на площадках (Select) -->
             <div class="addon-item addon-item--select">
               <div class="addon-info">
-                <span class="addon-title">Публикация на площадках</span>
+                <label for="publishingSelect" class="addon-title">Публикация на площадках</label>
                 <span class="addon-price">Apple, Яндекс, YouTube, VK</span>
               </div>
-              <select id="publishingSelect" class="form-select-styled form-select-sm">
+              <select id="publishingSelect" class="form-select-styled form-select-sm" aria-label="Публикация на площадках">
                 <option value="none" selected>Нет</option>
                 <option value="first">Первый выпуск (4 000 ₽)</option>
                 <option value="next">Следующий выпуск (1 000 ₽)</option>
@@ -320,10 +320,10 @@
             <!-- Интро 2D -->
             <div class="addon-item addon-item--select">
               <div class="addon-info">
-                <span class="addon-title">Интро 2D-анимация</span>
+                <label for="intro2dSelect" class="addon-title">Интро 2D-анимация</label>
                 <span class="addon-price">1 000 ₽ / секунда</span>
               </div>
-              <select id="intro2dSelect" class="form-select-styled form-select-sm">
+              <select id="intro2dSelect" class="form-select-styled form-select-sm" aria-label="Интро 2D-анимация">
                 <option value="0" selected>Нет</option>
                 <option value="5">5 секунд (5 000 ₽)</option>
                 <option value="10">10 секунд (10 000 ₽)</option>
@@ -336,10 +336,10 @@
             <!-- Интро 3D -->
             <div class="addon-item addon-item--select">
               <div class="addon-info">
-                <span class="addon-title">Интро 3D-графика</span>
+                <label for="intro3dSelect" class="addon-title">Интро 3D-графика</label>
                 <span class="addon-price">2 000 ₽ / секунда</span>
               </div>
-              <select id="intro3dSelect" class="form-select-styled form-select-sm">
+              <select id="intro3dSelect" class="form-select-styled form-select-sm" aria-label="Интро 3D-графика">
                 <option value="0" selected>Нет</option>
                 <option value="5">5 секунд (10 000 ₽)</option>
                 <option value="10">10 секунд (20 000 ₽)</option>
@@ -956,19 +956,19 @@
     font-size: 11px;
     font-weight: 700;
     background: #FFF1F0;
-    color: #E53935;
-    border: 1.5px solid #E53935;
+    color: #B71C1C;
+    border: 1.5px solid #B71C1C;
     border-radius: var(--radius-pill);
     padding: 3px 10px;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    box-shadow: 1px 1px 0px #E53935;
+    box-shadow: 1px 1px 0px #B71C1C;
     cursor: pointer;
     transition: all 0.15s ease;
   }
   .btn-reset:hover {
-    background: #E53935;
+    background: #B71C1C;
     color: #FFFFFF;
     transform: translate(-1px, -1px);
     box-shadow: 2px 2px 0px var(--color-dark);

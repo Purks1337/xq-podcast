@@ -11,8 +11,11 @@ import Contacts from '../components/Contacts.astro';
 import Footer from '../components/Footer.astro';
 import BookingModal from '../components/BookingModal.astro';
 import CallModal from '../components/CallModal.astro';
+import { getAssetUrl } from '../utils/paths';
 
 const siteUrl = 'https://hvalite-quality.ru';
+const heroPoster560 = getAssetUrl('/assets/photos/lounge/DSC02584-hero-560.webp');
+const heroPoster760 = getAssetUrl('/assets/photos/lounge/DSC02584-hero-760.webp');
 
 const podcastSchema = {
   "@context": "https://schema.org",
@@ -116,6 +119,8 @@ const podcastSchema = {
   canonicalUrl={`${siteUrl}/`}
 >
   <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" href={heroPoster560} media="(max-width: 640px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={heroPoster760} media="(min-width: 641px)" fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(podcastSchema)} />
   </Fragment>
   <Header />

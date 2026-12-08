@@ -9,7 +9,7 @@ import { getAssetUrl } from '../utils/paths';
       <!-- Логотип со знаком и буквами -->
       <a href={import.meta.env.BASE_URL} class="footer-logo">
         <div class="footer-star">
-          <img src={getAssetUrl('/assets/logo/star-monogram.svg')} alt="Звезда" width="34" height="34" />
+          <img src={getAssetUrl('/assets/logo/star-monogram.svg')} alt="" width="34" height="34" />
         </div>
         <div class="footer-brand">
           <span class="footer-name">ХВАЛИТЕ</span>
@@ -25,10 +25,10 @@ import { getAssetUrl } from '../utils/paths';
 
       <!-- Мессенджеры -->
       <div class="footer-messengers">
-        <a href="https://t.me/hvalitequality" target="_blank" rel="noopener noreferrer" class="footer-soc-link" aria-label="Telegram">Telegram</a>
-        <a href="https://wa.me/79923410520" target="_blank" rel="noopener noreferrer" class="footer-soc-link" aria-label="WhatsApp">WhatsApp</a>
-        <a href="https://max.ru/u/f9LHodD0cOJT-TeHrCNk13ow_3qSyo8AgTNJvPhJUqCh7BtiIubqkJt8zaw" target="_blank" rel="noopener noreferrer" class="footer-soc-link" aria-label="Мессенджер MAX">MAX</a>
-        <a href="https://vk.com/hvaliteq" target="_blank" rel="noopener noreferrer" class="footer-soc-link" aria-label="VKontakte">VK</a>
+        <a href="https://t.me/hvalitequality" target="_blank" rel="noopener noreferrer" class="footer-soc-link">Telegram</a>
+        <a href="https://wa.me/79923410520" target="_blank" rel="noopener noreferrer" class="footer-soc-link">WhatsApp</a>
+        <a href="https://max.ru/u/f9LHodD0cOJT-TeHrCNk13ow_3qSyo8AgTNJvPhJUqCh7BtiIubqkJt8zaw" target="_blank" rel="noopener noreferrer" class="footer-soc-link">MAX</a>
+        <a href="https://vk.com/hvaliteq" target="_blank" rel="noopener noreferrer" class="footer-soc-link">VK</a>
       </div>
 
       <!-- Кнопка «Записать подкаст» -->
@@ -60,7 +60,7 @@ import { getAssetUrl } from '../utils/paths';
     <div class="privacy-modal-card">
       <div class="privacy-modal-head">
         <h3>Политика конфиденциальности</h3>
-        <button type="button" class="privacy-close" id="closePrivacyBtn">✕</button>
+        <button type="button" class="privacy-close" id="closePrivacyBtn" aria-label="Закрыть">✕</button>
       </div>
       <div class="privacy-modal-body">
         <p>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности данных студии «ХВАЛИТЕ QUALITY».</p>
@@ -201,6 +201,9 @@ import { getAssetUrl } from '../utils/paths';
     }
   }
   .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     color: #888;
     text-decoration: none;
     transition: color 0.2s;
@@ -245,6 +248,11 @@ import { getAssetUrl } from '../utils/paths';
     background: none;
     border: none;
     cursor: pointer;
+    min-width: 32px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .privacy-modal-body {
     font-size: 14px;

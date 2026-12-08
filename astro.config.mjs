@@ -14,6 +14,9 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  build: {
+    inlineStylesheets: 'always',
+  },
   adapter: node({
     mode: 'standalone',
   }),
